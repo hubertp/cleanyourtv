@@ -1,5 +1,7 @@
 tools/venv
 tools/adbkey/
+# direnv's cache of the Nix shell (.envrc, flake.nix)
+.direnv/
 __pycache__/
 launcher/.gradle/
 launcher/build/

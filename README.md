@@ -167,6 +167,12 @@ Everything the assistant does, you can run yourself. Two things have to be on th
 | **Python 3** (any 3.x) | The tools. The venv command below installs what they import. |
 | **JDK 17 through 22** (a full JDK, including `jlink`) and **Android SDK platform 34** with **build-tools 34.0.0 or any newer 34.x** | Building the launcher. JDK 23 and newer stops Gradle 8.9. Platform 34 is the one the build reads; a newer platform does not replace it. On macOS, when none of these is installed: `brew install openjdk@17 android-commandlinetools`, then `sdkmanager "platforms;android-34" "build-tools;34.0.0"`. On Linux the install script looks in `~/Android/Sdk` and for `java` on your PATH. |
 
+With [Nix](https://nixos.org) you can skip installing these: `nix develop` in the repository opens a shell
+with Python 3, JDK 17, Android SDK platform 34 with build-tools 34.0.0, and `adb`, from
+[`flake.nix`](flake.nix). With [direnv](https://direnv.net), run `direnv allow` once and the
+[`.envrc`](.envrc) loads that shell whenever you enter the folder. The venv command below still makes
+`tools/venv`. Linux on x86_64 and macOS only, as Google ships no build-tools for Linux on ARM.
+
 `tools/tv.py` talks to network ADB on port 5555. If that port stays closed and the TV offers
 Wireless debugging with a pairing code (the Chromecast with Google TV and the Google TV Streamer
 do), pair it once with the stock `adb`. Then either run `adb tcpip 5555` to open the port, which
